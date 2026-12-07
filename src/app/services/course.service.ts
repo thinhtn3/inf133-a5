@@ -26,11 +26,4 @@ export class CourseService {
     const json = await response.json();
     return json.data;
   }
-
-  // Ids can contain "&" (like I&CSCI33), so encode them
-  async getCourse(id: string): Promise<Course> {
-    const response = await fetch(BASE_URL + '/courses/' + encodeURIComponent(id));
-    const json = await response.json();
-    return json.data;
-  }
 }

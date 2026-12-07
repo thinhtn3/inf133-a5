@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Course, CourseService } from '../../services/course.service';
 
 @Component({
@@ -16,16 +15,17 @@ export class SearchPage {
   searched = false;
   loading = false;
 
-  constructor(private courseService: CourseService, private router: Router) {}
+  constructor(
+    private courseService: CourseService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   async search() {
     this.loading = true;
     this.courses = await this.courseService.searchCourses(this.department, this.courseNumber);
     this.loading = false;
     this.searched = true;
-  }
-
-  openDetail(course: Course) {
-    this.router.navigate(['/detail', course.id]);
+    // No zone.js, so tell Angular to redraw
+    this.cdr.markForCheck();
   }
 }

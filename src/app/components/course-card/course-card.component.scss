@@ -1,0 +1,17 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+}
+
+ion-card-content {
+  text-align: left;
+}
+
+h3 {
+  color: var(--ion-color-primary);
+  font-weight: 800;
+}

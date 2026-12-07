@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { IonicModule } from '@ionic/angular/lazy';
 import { Course } from '../../services/course.service';
@@ -7,10 +8,15 @@ import { Course } from '../../services/course.service';
   templateUrl: './course-card.component.html',
   styleUrls: ['./course-card.component.scss'],
   standalone: true,
-  imports: [IonicModule],
+  imports: [CommonModule, IonicModule],
 })
 export class CourseCardComponent {
   @Input() course!: Course;
-  @Input() buttonText = 'View';
+  @Input() buttonText = '';
   @Output() buttonClick = new EventEmitter<void>();
+  expanded = false;
+
+  toggle() {
+    this.expanded = !this.expanded;
+  }
 }

@@ -1,6 +1,4 @@
-// One column on phones, a grid on wide screens
-.results {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 8px;
+// One card per row, full width
+.results ion-card {
+  margin: 8px 0;
 }

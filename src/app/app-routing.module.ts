@@ -8,10 +8,6 @@ const routes: Routes = [
     loadChildren: () => import('./pages/search/search.module').then(m => m.SearchPageModule)
   },
   {
-    path: 'detail/:id',
-    loadChildren: () => import('./pages/detail/detail.module').then(m => m.DetailPageModule)
-  },
-  {
     path: 'plan',
     loadChildren: () => import('./pages/plan/plan.module').then(m => m.PlanPageModule)
   },
