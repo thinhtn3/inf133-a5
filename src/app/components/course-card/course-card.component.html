@@ -1,0 +1,9 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>{{ course.title }}</ion-card-title>
+    <ion-card-subtitle>{{ course.department }} {{ course.courseNumber }} · {{ course.minUnits }} units</ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-button (click)="buttonClick.emit()">{{ buttonText }}</ion-button>
+  </ion-card-content>
+</ion-card>

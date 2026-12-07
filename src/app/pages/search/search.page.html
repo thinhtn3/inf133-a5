@@ -5,5 +5,30 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>Search Courses page</p>
+  <ion-select label="Department" label-placement="floating" fill="outline" [(ngModel)]="department">
+    <ion-select-option *ngFor="let d of departments" [value]="d">{{ d }}</ion-select-option>
+  </ion-select>
+
+  <ion-input
+    label="Course number (optional)"
+    label-placement="floating"
+    fill="outline"
+    class="ion-margin-top"
+    [(ngModel)]="courseNumber"
+    (keyup.enter)="search()"
+  ></ion-input>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="search()">Search</ion-button>
+
+  <ion-spinner *ngIf="loading"></ion-spinner>
+  <p *ngIf="searched && !loading && courses.length === 0">No courses found.</p>
+
+  <div class="results">
+    <app-course-card
+      *ngFor="let course of courses"
+      [course]="course"
+      buttonText="View"
+      (buttonClick)="openDetail(course)"
+    ></app-course-card>
+  </div>
 </ion-content>

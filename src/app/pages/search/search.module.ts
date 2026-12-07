@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { SearchPageRoutingModule } from './search-routing.module';
+import { CourseCardComponent } from '../../components/course-card/course-card.component';
 
 import { SearchPage } from './search.page';
 
@@ -13,7 +14,8 @@ import { SearchPage } from './search.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    SearchPageRoutingModule
+    SearchPageRoutingModule,
+    CourseCardComponent
   ],
   declarations: [SearchPage]
 })
