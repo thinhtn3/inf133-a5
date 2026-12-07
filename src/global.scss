@@ -35,3 +35,19 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ZotPlan styles */
+ion-toolbar {
+  --background: var(--ion-color-primary);
+  --color: #ffffff;
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: 3px solid var(--ion-color-secondary);
+}
+
+ion-card {
+  border: 2px solid var(--ion-color-primary);
+  border-radius: 16px;
+}

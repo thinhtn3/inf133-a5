@@ -1,2 +1,21 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// ZotPlan theme: blue and gold
+:root {
+  --ion-font-family: 'Nunito', sans-serif;
+
+  --ion-color-primary: #0064a4;
+  --ion-color-primary-rgb: 0, 100, 164;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #00578f;
+  --ion-color-primary-tint: #1a73ac;
+
+  --ion-color-secondary: #f1c400;
+  --ion-color-secondary-rgb: 241, 196, 0;
+  --ion-color-secondary-contrast: #1b1b1b;
+  --ion-color-secondary-contrast-rgb: 27, 27, 27;
+  --ion-color-secondary-shade: #d4ac00;
+  --ion-color-secondary-tint: #f3ca1a;
+
+  --ion-background-color: #f4f7fb;
+  --ion-text-color: #1b2a3a;
+}
