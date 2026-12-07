@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular/lazy';
 
 import { PlanPageRoutingModule } from './plan-routing.module';
+import { CourseCardComponent } from '../../components/course-card/course-card.component';
 
 import { PlanPage } from './plan.page';
 
@@ -13,7 +14,8 @@ import { PlanPage } from './plan.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    PlanPageRoutingModule
+    PlanPageRoutingModule,
+    CourseCardComponent
   ],
   declarations: [PlanPage]
 })

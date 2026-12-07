@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { Course, CourseService } from '../../services/course.service';
+import { PlanService } from '../../services/plan.service';
 
 @Component({
   selector: 'app-search',
@@ -17,6 +18,7 @@ export class SearchPage {
 
   constructor(
     private courseService: CourseService,
+    private planService: PlanService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -27,5 +29,10 @@ export class SearchPage {
     this.searched = true;
     // No zone.js, so tell Angular to redraw
     this.cdr.markForCheck();
+  }
+
+  // Save the course to the plan
+  async savePlan(course: Course) {
+    await this.planService.addCourse(course);
   }
 }

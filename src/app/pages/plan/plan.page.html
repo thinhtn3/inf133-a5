@@ -5,5 +5,14 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <p>My Plan page</p>
+  <p *ngIf="plan.length === 0">Your plan is empty. Save courses from the Search tab.</p>
+
+  <h2 *ngIf="plan.length > 0" class="total">Total units: {{ getTotalUnits() }}</h2>
+
+  <app-course-card
+    *ngFor="let course of plan"
+    [course]="course"
+    buttonText="Remove"
+    (buttonClick)="removeCourse(course)"
+  ></app-course-card>
 </ion-content>
