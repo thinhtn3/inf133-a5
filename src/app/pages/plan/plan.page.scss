@@ -1,4 +1,16 @@
+// Total banner
 .total {
+  margin: 0 0 12px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
   color: var(--ion-color-primary);
   font-weight: 800;
+}
+
+// Empty message (the only <p> on this page)
+p {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--ion-color-medium);
 }

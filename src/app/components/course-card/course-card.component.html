@@ -1,5 +1,13 @@
 <ion-card>
-  <ion-card-header class="header" (click)="toggle()">
+  <ion-card-header
+    class="header"
+    role="button"
+    tabindex="0"
+    [attr.aria-expanded]="expanded"
+    [attr.aria-label]="course.title + ', ' + course.department + ' ' + course.courseNumber"
+    (click)="toggle()"
+    (keyup.enter)="toggle()"
+  >
     <div>
       <ion-card-title>{{ course.title }}</ion-card-title>
       <ion-card-subtitle>{{ course.department }} {{ course.courseNumber }} · {{ course.minUnits }} units</ion-card-subtitle>
@@ -14,6 +22,6 @@
       <h3>Prerequisites</h3>
       <p>{{ course.prerequisiteText || 'None' }}</p>
     </div>
-    <ion-button *ngIf="buttonText" (click)="buttonClick.emit()">{{ buttonText }}</ion-button>
+    <ion-button *ngIf="buttonText" color="secondary" (click)="buttonClick.emit()">{{ buttonText }}</ion-button>
   </ion-card-content>
 </ion-card>

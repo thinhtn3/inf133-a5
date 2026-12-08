@@ -34,7 +34,6 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
 
 /* ZotPlan styles */
 ion-toolbar {
@@ -42,8 +41,15 @@ ion-toolbar {
   --color: #ffffff;
 }
 
+ion-title {
+  font-weight: 800;
+}
+
+// Tab bar colors
 ion-tab-bar {
-  --background: #ffffff;
+  --background: var(--ion-card-background, var(--ion-background-color));
+  --color: var(--ion-text-color);
+  --color-selected: var(--ion-color-primary);
   border-top: 3px solid var(--ion-color-secondary);
 }
 

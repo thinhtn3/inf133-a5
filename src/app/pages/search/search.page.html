@@ -5,20 +5,21 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-select label="Department" label-placement="floating" fill="outline" [(ngModel)]="department">
-    <ion-select-option *ngFor="let d of departments" [value]="d">{{ d }}</ion-select-option>
-  </ion-select>
+  <div class="form">
+    <ion-select label="Department" label-placement="floating" fill="outline" [(ngModel)]="department">
+      <ion-select-option *ngFor="let d of departments" [value]="d">{{ d }}</ion-select-option>
+    </ion-select>
 
-  <ion-input
-    label="Course number (optional)"
-    label-placement="floating"
-    fill="outline"
-    class="ion-margin-top"
-    [(ngModel)]="courseNumber"
-    (keyup.enter)="search()"
-  ></ion-input>
+    <ion-input
+      label="Course number (optional)"
+      label-placement="floating"
+      fill="outline"
+      [(ngModel)]="courseNumber"
+      (keyup.enter)="search()"
+    ></ion-input>
 
-  <ion-button expand="block" class="ion-margin-top" (click)="search()">Search</ion-button>
+    <ion-button expand="block" (click)="search()">Search</ion-button>
+  </div>
 
   <ion-spinner *ngIf="loading"></ion-spinner>
   <p *ngIf="searched && !loading && courses.length === 0">No courses found.</p>
