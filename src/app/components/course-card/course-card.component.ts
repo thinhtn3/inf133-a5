@@ -13,6 +13,7 @@ import { Course } from '../../services/course.service';
 export class CourseCardComponent {
   @Input() course!: Course;
   @Input() buttonText = '';
+  @Input() buttonColor = 'secondary';
   @Output() buttonClick = new EventEmitter<void>();
   expanded = false;
 

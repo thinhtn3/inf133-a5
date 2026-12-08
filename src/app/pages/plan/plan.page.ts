@@ -1,4 +1,5 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
+import { AlertController } from '@ionic/angular/lazy';
 import { Course } from '../../services/course.service';
 import { PlanService } from '../../services/plan.service';
 
@@ -11,7 +12,11 @@ import { PlanService } from '../../services/plan.service';
 export class PlanPage {
   plan: Course[] = [];
 
-  constructor(private planService: PlanService, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private planService: PlanService,
+    private alertController: AlertController,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   // Tabs keep pages alive, so reload the plan every time the tab opens
   async ionViewWillEnter() {
@@ -19,7 +24,20 @@ export class PlanPage {
     this.cdr.markForCheck();
   }
 
+  // Ask before removing
   async removeCourse(course: Course) {
+    const alert = await this.alertController.create({
+      header: 'Remove course?',
+      message: 'Remove ' + course.title + ' from your plan?',
+      buttons: [
+        { text: 'Cancel', role: 'cancel' },
+        { text: 'Remove', role: 'destructive', handler: () => this.confirmRemove(course) },
+      ],
+    });
+    await alert.present();
+  }
+
+  async confirmRemove(course: Course) {
     await this.planService.removeCourse(course.id);
     this.plan = await this.planService.getPlan();
     this.cdr.markForCheck();

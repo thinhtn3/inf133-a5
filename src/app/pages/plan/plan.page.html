@@ -13,6 +13,7 @@
     *ngFor="let course of plan"
     [course]="course"
     buttonText="Remove"
+    buttonColor="danger"
     (buttonClick)="removeCourse(course)"
   ></app-course-card>
 </ion-content>

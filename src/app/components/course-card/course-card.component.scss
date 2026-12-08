@@ -31,3 +31,18 @@ h3 {
   color: var(--ion-color-primary);
   font-weight: 800;
 }
+
+// Phone layout
+@media (max-width: 480px) {
+  .header {
+    padding: 12px 14px;
+  }
+
+  ion-card-content {
+    padding: 0 14px 12px;
+  }
+
+  ion-button {
+    width: 100%;
+  }
+}

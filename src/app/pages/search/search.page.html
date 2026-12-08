@@ -22,7 +22,8 @@
   </div>
 
   <ion-spinner *ngIf="loading"></ion-spinner>
-  <p *ngIf="searched && !loading && courses.length === 0">No courses found.</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="searched && !loading && !error && courses.length === 0">No courses found.</p>
 
   <div class="results">
     <app-course-card
