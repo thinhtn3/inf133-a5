@@ -10,10 +10,9 @@ Capacitor Preferences plugin
 How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
 Prerequisites:
 - Node.js
-- Ionic CLI: npm install -g @ionic/cli
 In root, run:
   npm install
-  ionic serve
+  npm start
 Then open http://localhost:8100
 Note: An internet connection is needed for the Anteater API and Google Font
 
